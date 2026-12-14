@@ -866,7 +866,7 @@ function analysis(){
   // «Global» = todo el periodo filtrado. Solo el gráfico de la sección 4 conserva todas las semanas (tendencia) y marca la elegida.
   weeks();const LT0=filt(),LT=LT0.filter(r=>!esVpc(r)),SW=[...new Set(LT.map(r=>r.semana).filter(Boolean))].sort().reverse();
   if(resSem!=='*'&&!SW.includes(resSem))resSem=SW[0]||'*';
-  const L=resSem==='*'?LT:LT.filter(r=>r.semana===resSem),XV=LT0.filter(r=>esVpc(r)&&(resSem==='*'||r.semana===resSem)),s=summ(L),sT=summ(LT),M=modelosCalc(L),net=s.P+s.N,abs=s.P-s.N,comp=abs?(abs-Math.abs(net))/abs*100:0;
+  const L=resSem==='*'?LT:LT.filter(r=>r.semana===resSem),XV=LT0.filter(r=>esVpc(r)&&(resSem==='*'||r.semana===resSem)),s=summ(L),sT=summ(LT),M=null,net=s.P+s.N,abs=s.P-s.N,comp=abs?(abs-Math.abs(net))/abs*100:0;
   const fSem=w=>{const l=lunesDe(w);if(!l)return w;const v=new Date(l);v.setDate(v.getDate()+4);return dmy(l)+' – '+dmy(v)};
   const selSem=`<select id="ressem" class="ressel" title="Semana que se analiza en toda la página"><option value="*"${resSem==='*'?' selected':''}>Global</option>${SW.map(w=>`<option value="${w}"${w===resSem?' selected':''}>${esc(fSem(w))}</option>`).join('')}</select>`;
   $('#dsum').innerHTML=`${cnt(L)}: ${s.B.length} OP analizadas · ${s.incl.length} inclusiones · ${s.ingr.length} de ingeniería`;
